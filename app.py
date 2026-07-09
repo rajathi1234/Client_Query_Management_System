@@ -162,7 +162,7 @@ if "logged_in" in st.session_state and st.session_state["logged_in"]:
         st.subheader("📂 Import / Export Queries")
 
         uploaded_file = st.file_uploader("Upload CSV to import queries", type=["csv"])
-        if uploaded_file:
+        if uploaded_file and st.button("📥 Import CSV"):
             df_import = pd.read_csv(uploaded_file)
             df_import = df_import.fillna("")
             conn = get_connection()
@@ -181,7 +181,7 @@ if "logged_in" in st.session_state and st.session_state["logged_in"]:
                         row.get("query_description", ""),
                         row.get("status", "Open"),
                         row.get("query_created_time", datetime.now()),
-                        row.get("query_closed_time", None),
+                        None if row.get("query_closed_time", "") == "" else row.get("query_closed_time"),
                         row.get("query_category", "Other"),
                     ),
                 )
