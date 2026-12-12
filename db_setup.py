@@ -1,10 +1,17 @@
+
 import mysql.connector
+import os
+from dotenv import load_dotenv
+
+# Load environment variables
+load_dotenv()
 
 conn = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="Rajathi@@@555"  # <-- replace with your real MySQL password
+    host=os.getenv("DB_HOST"),
+    user=os.getenv("DB_USER"),
+    password=os.getenv("DB_PASSWORD")
 )
+
 cursor = conn.cursor()
 
 # Create database
@@ -36,5 +43,6 @@ CREATE TABLE client_queries (
 )
 """)
 
-print("✅ Database and tables created successfully!")
+print("Database and tables created successfully!")
+
 conn.close()
